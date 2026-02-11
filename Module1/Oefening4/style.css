@@ -1,0 +1,22 @@
+#container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+#grid {
+  display: flex;
+  flex-wrap: wrap;
+  width: 300px;
+  gap: 5px;
+}
+
+.clickable {
+  flex: 0 0 calc(20% - 10px); 
+  height: 50px;
+  background: red;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
