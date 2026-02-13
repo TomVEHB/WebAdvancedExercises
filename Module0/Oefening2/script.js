@@ -6,7 +6,7 @@ var calculatedValue = document.getElementById('Uitkomst');
 document.getElementById('myButton').addEventListener('click', function () {
     var number = 0;
     for (const inputField of allInputs) {
-        number += inputField.value;
+        number += parseInt(inputField.value);
     }
 
     calculatedValue.innerText = number;
