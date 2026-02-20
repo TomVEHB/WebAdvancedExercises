@@ -1,0 +1,13 @@
+.myDivClass {
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.myDivClass button{
+    background-color: rgb(225, 82, 82);
+    color: white;
+    border-radius: 15px;
+    width: 70px;
+    height: 30px;
+}
