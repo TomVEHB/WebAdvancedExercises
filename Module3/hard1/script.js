@@ -1,43 +1,36 @@
 'use strict';
 
-// Bouw een kleine game engine die verschillende concepten combineert.
-
-// Maak deze arrow functions:
-
-// maakSpeler(naam = "Player 1") => object met naam, level (1), health (100)
-// doeSchade(speler, schade) => update health, niet onder 0
-// levelOmhoog(speler) => verhoog level, reset health naar 100
-
 const players = [];
 let playerStats = document.getElementById('playerStats');
 
-const maakNieuweSpeler = ()=>{
+const maakNieuweSpeler = () => {
     let playerName = document.getElementById('playerName').value;
     create(playerName);
 };
 
 const create = (naam = "nieuwe speler", level = 1, health = 100) => {
-    if(players.find(x => x.naam === naam)){
+    if (players.find(x => x.naam === naam)) {
         alert("Player already exists!!");
         return;
     }
     players.push({
-        naam: naam, 
-        level: level, 
+        naam: naam,
+        level: level,
         health: health,
-        levelup : function(){
+        levelup: function () {
             this.level++;
             console.log(`levelled up to ${this.level}`);
+            this.health = 100 + (this.level - 1) * 8;
             updateStats();
         },
-        doDamage : function(){
+        doDamage: function () {
             this.health -= 25;
-            if(this.health <= 0){
+            if (this.health <= 0) {
                 console.log(`${this.naam} died in battle...`);
                 let playerIndex = players.indexOf(findPlayerInArray());
-                players.splice(playerIndex,1);
+                players.splice(playerIndex, 1);
                 updateStats();
-            }else{
+            } else {
                 console.log(`I have ${this.health} health left!!!`);
                 updateStats();
             }
@@ -47,16 +40,23 @@ const create = (naam = "nieuwe speler", level = 1, health = 100) => {
 };
 
 const doeSchadeBijSpeler = () => {
-    findPlayerInArray().doDamage();
+    if (findPlayerInArray()) {
+        findPlayerInArray().doDamage();
+    }
 };
 
-const levelSpelerOp = () => { 
-    findPlayerInArray().levelup();
+const levelSpelerOp = () => {
+    if (findPlayerInArray()) {
+        findPlayerInArray().doDamage();
+    }
 };
 
 const findPlayerInArray = () => {
     let playerName = document.getElementById('playerName').value;
-    return players.find(player => player.naam === playerName);
+    let player = players.find(player => player.naam === playerName);
+
+    return player;
+
 };
 
 const updateStats = () => {
