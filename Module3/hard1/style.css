@@ -1,11 +1,12 @@
 .playerContainer {
     display: flex;
     flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    gap: 12px;          /* space between the <p> elements */
+    gap: 12px;
     padding: 10px;
     border: 1px solid #ccc;
-    width: fit-content;
+    width: 300px;
 }
 
 .playerContainer p {
