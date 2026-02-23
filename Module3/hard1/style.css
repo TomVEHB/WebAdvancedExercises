@@ -15,3 +15,20 @@
     background: #f3f3f3;
     border-radius: 6px;
 }
+
+
+.green::-moz-progress-bar,
+.yellow::-moz-progress-bar,
+.red::-moz-progress-bar {
+    background: currentColor;
+}
+
+.green::-webkit-progress-value,
+.yellow::-webkit-progress-value,
+.red::-webkit-progress-value {
+    background: currentColor;
+}
+
+.green { background: green; color:green }
+.yellow { background: orange; color: orange;}
+.red { background: red; color:red}

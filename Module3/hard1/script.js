@@ -19,22 +19,33 @@ const create = (naam = "nieuwe speler", level = 1, health = 100) => {
         health: health,
         levelup: function () {
             this.level++;
-            console.log(`levelled up to ${this.level}`);
             this.health = 100 + (this.level - 1) * 8;
             updateStats();
         },
         doDamage: function () {
             this.health -= 25;
             if (this.health <= 0) {
-                console.log(`${this.naam} died in battle...`);
                 let playerIndex = players.indexOf(findPlayerInArray());
                 players.splice(playerIndex, 1);
                 updateStats();
             } else {
-                console.log(`I have ${this.health} health left!!!`);
                 updateStats();
             }
         },
+        updateHealthbar: function (healthbar) {
+            const maxHealth = 100 + (this.level - 1) * 8;
+            const healthPercent = this.health / maxHealth;
+            healthbar.max = maxHealth;
+            healthbar.value = this.health;
+            console.log(healthPercent);
+            if (healthPercent > 0.8) {
+                healthbar.classList.toggle('green');
+            } else if (healthPercent > 0.3) {
+                healthbar.classList.toggle("yellow");
+            } else {
+                healthbar.classList.toggle("red");
+            }
+        }
     });
     updateStats();
 };
@@ -47,7 +58,7 @@ const doeSchadeBijSpeler = () => {
 
 const levelSpelerOp = () => {
     if (findPlayerInArray()) {
-        findPlayerInArray().doDamage();
+        findPlayerInArray().levelup();
     }
 };
 
@@ -68,9 +79,10 @@ const updateStats = () => {
         naam.textContent = element.naam;
         div.appendChild(naam);
 
-        let health = document.createElement('p');
-        health.textContent = element.health;
+        let health = document.createElement('progress');
+        health.id = element.naam;
         div.appendChild(health);
+        element.updateHealthbar(health);
 
         let level = document.createElement('p');
         level.textContent = element.level;
