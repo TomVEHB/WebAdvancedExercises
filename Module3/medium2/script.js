@@ -13,8 +13,11 @@
 const verwerkScore = (naam = "Onbekend", score = 0) => {
     return {
         naam: naam || "Onbekend",
-        score: score || 0
+        score: Number(score) ?? 5
     };
+    // undefined
+    // null
+    // NaN
 };
 const voegScoreToe = () => {
    console.log( verwerkScore(document.getElementById('playerName').value, document.getElementById('score').value));

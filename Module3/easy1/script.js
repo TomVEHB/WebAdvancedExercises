@@ -1,3 +1,4 @@
+//#region telOp
 function telOp(a, b) {
     return a + b;
 }
@@ -5,7 +6,9 @@ function telOp(a, b) {
 const telOPArrow = (a,b) => a + b;
 
 console.log(telOPArrow(9,10));
+//#endregion
 
+//#region isEvenGetal
 function isEvenGetal(getal) {
     return getal % 2 === 0;
 }
@@ -13,9 +16,10 @@ function isEvenGetal(getal) {
 const isEvenGetalArrow = getal => getal % 2 === 0;
 console.log(isEvenGetal(3));
 console.log(isEvenGetal(8));
+//#endregion
 
 
-
+//#region sayHello
 function zegHallo() {
     return "Hallo!";
 }
@@ -25,3 +29,4 @@ console.log(sayHelloArrow());
 
 // Test je functies hier
 const output = document.getElementById('output');
+//#endregion

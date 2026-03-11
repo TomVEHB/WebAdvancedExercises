@@ -13,6 +13,7 @@ const create = (naam = "nieuwe speler", level = 1, health = 100) => {
         alert("Player already exists!!");
         return;
     }
+
     players.push({
         naam: naam,
         level: level,
@@ -67,7 +68,6 @@ const findPlayerInArray = () => {
     let player = players.find(player => player.naam === playerName);
 
     return player;
-
 };
 
 const updateStats = () => {
